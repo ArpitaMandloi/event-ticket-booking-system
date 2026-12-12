@@ -1,5 +1,6 @@
 const express = require('express');
 const eventController = require('../controllers/eventController');
+const bookingController = require('../controllers/bookingController');
 const { authenticate, authorizeRoles } = require('../middleware/authMiddleware');
 const { validateBody, validateQuery } = require('../middleware/validateRequest');
 const {
@@ -7,6 +8,7 @@ const {
   updateEventSchema,
   searchEventsSchema,
 } = require('../validators/eventValidator');
+const { bookTicketsSchema, addSeatsSchema } = require('../validators/bookingValidator');
 
 const router = express.Router();
 
@@ -15,7 +17,22 @@ router.get('/search', validateQuery(searchEventsSchema), eventController.searchE
 router.get('/', eventController.getUpcomingEvents);
 router.get('/:id', eventController.getEventById);
 
-// Admin-only routes
+// Booking & seat management routes
+router.post(
+  '/:id/book',
+  authenticate,
+  validateBody(bookTicketsSchema),
+  bookingController.bookEventTickets
+);
+router.post(
+  '/:id/add-seats',
+  authenticate,
+  authorizeRoles('admin'),
+  validateBody(addSeatsSchema),
+  bookingController.addEventSeats
+);
+
+// Admin-only event CRUD routes
 router.post(
   '/',
   authenticate,
