@@ -48,7 +48,12 @@ export default function EventsPage() {
     setLoading(true);
     setError('');
     try {
-      const results = await searchEvents(filters);
+      const normalizedFilters = {
+        ...filters,
+        startDate: filters.startDate ? `${filters.startDate}T00:00:00.000Z` : '',
+        endDate: filters.endDate ? `${filters.endDate}T23:59:59.999Z` : '',
+      };
+      const results = await searchEvents(normalizedFilters);
       setEvents(results);
     } catch (err) {
       setError(getErrorMessage(err, 'Failed to search events.'));

@@ -130,7 +130,15 @@ npm run dev
 ```
 The API server starts on `http://localhost:5000` (or `PORT` from `.env`).
 
-### 4. Frontend Setup & Run
+### 4. Creating an Admin Account (For Reviewers / Admins)
+Public `/api/auth/register` always assigns the standard `user` role. To create or promote an `admin` account for accessing `/admin` and event management endpoints, set `ADMIN_NAME`, `ADMIN_EMAIL`, and `ADMIN_PASSWORD` in `backend/.env` (or your shell environment) and run:
+```bash
+cd backend
+npm run seed:admin
+```
+Then sign in at `http://localhost:5173/login` with that email and password.
+
+### 5. Frontend Setup & Run
 ```bash
 cd frontend
 npm install
@@ -200,11 +208,12 @@ npm test
 ## Actual Test Results
 
 ### Backend (`backend/npm test`)
-- **4 test suites passed, 4 total (`35 passed, 35 total`)**
+- **5 test suites passed, 5 total (`38 passed, 38 total`)**
   - `tests/health.test.js`: 2/2 passed (health check `200 OK`, unknown route `404` JSON error)
   - `tests/auth.test.js`: 11/11 passed (registration, bcrypt password hashing, hidden password hashes, duplicate email `409`, Joi validation, login success/failures, JWT verification, role-based `403`/`200`)
   - `tests/events.test.js`: 11/11 passed (admin CRUD, RBAC `401`/`403`, duplicate `eventCode` `409`, Joi validation, upcoming filter, multi-parameter search, invalid price range rejection)
   - `tests/bookings.test.js`: 11/11 passed (booking creation, booking-time price capture, invalid quantities, insufficient seats, past event booking rejection, concurrent overselling protection, admin add-seats, user bookings list, ownership enforcement `403`, cancellation & seat restoration, duplicate cancellation rejection, post-start cancellation rejection)
+  - `tests/seedAdmin.test.js`: 3/3 passed (admin creation with hashed password, existing user promotion to `admin`, missing credential validation)
 
 ### Frontend (`frontend/npm test` & `npm run build`)
 - **4 test files passed, 4 total (`12 passed, 12 total`)**
