@@ -1,4 +1,26 @@
-/**
- * Express application configuration for Eventify.
- * Middleware, routes, and error handlers will be added in upcoming steps.
- */
+const express = require('express');
+const cors = require('cors');
+const env = require('./config/env');
+const healthRoutes = require('./routes/healthRoutes');
+const { notFoundHandler, errorHandler } = require('./middleware/errorHandler');
+
+const app = express();
+
+// Core middleware
+app.use(
+  cors({
+    origin: env.clientUrl,
+    credentials: true,
+  })
+);
+app.use(express.json());
+app.use(express.urlencoded({ extended: true }));
+
+// API routes
+app.use('/api/health', healthRoutes);
+
+// Centralized 404 and error handling
+app.use(notFoundHandler);
+app.use(errorHandler);
+
+module.exports = app;

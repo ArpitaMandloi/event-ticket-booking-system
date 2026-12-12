@@ -86,32 +86,51 @@ event-ticket-booking-system/
 
 ## Development Status
 
-- **Current Phase:** Step 01 – Initial project structure and repository setup completed.
-- **Next Steps:** Dependency installation, backend architecture, database models, authentication, and TDD test suites.
-- No application features, APIs, or test suites have been implemented yet.
+- **Current Phase:** Step 02 – Backend and frontend infrastructure initialized.
+- **Completed:**
+  - Backend Express server, Mongoose database config, centralized error handling, CORS/JSON middleware, and `GET /api/health` endpoint
+  - Backend Jest + Supertest TDD setup (`tests/health.test.js`)
+  - Frontend Vite + React + Tailwind CSS v4 + React Router + Axios setup with initial Eventify landing page
+  - Frontend Vitest + React Testing Library setup (`src/tests/App.test.jsx`)
+- **Next Steps:** Authentication, database models, and core event/ticket booking features.
 
 ---
 
 ## Testing Approach
 
 This project follows a **Test-Driven Development (TDD)** workflow:
-- **Backend:** Unit and integration tests will be written with **Jest** and **Supertest** before implementing routes, services, and controllers.
-- **Frontend:** Component and UI behavior tests will be written with **Vitest** and **React Testing Library**.
-- Test suites have not been created or executed yet.
+- **Backend:** Unit and integration tests with **Jest** and **Supertest** (`npm test` inside `backend/`).
+- **Frontend:** Component and routing tests with **Vitest** and **React Testing Library** (`npm test` inside `frontend/`).
 
 ---
 
 ## Installation Instructions
 
-*(To be completed as dependencies and runtime configurations are added in subsequent development steps.)*
-
 1. Clone the repository:
    ```bash
-   git clone <repository-url>
+   git clone https://github.com/ArpitaMandloi/event-ticket-booking-system.git
    cd event-ticket-booking-system
    ```
-2. Configure environment variables in `backend/.env` using `backend/.env.example` as a template.
-3. Dependency installation and run commands will be documented here once backend and frontend packages are configured.
+2. Install backend dependencies and configure environment variables:
+   ```bash
+   cd backend
+   npm install
+   cp .env.example .env
+   ```
+   Update `backend/.env` with your `MONGODB_URI`, `JWT_SECRET`, `PORT`, and `CLIENT_URL`.
+3. Install frontend dependencies:
+   ```bash
+   cd ../frontend
+   npm install
+   ```
+4. Run development servers:
+   ```bash
+   # Backend (from backend/)
+   npm run dev
+
+   # Frontend (from frontend/)
+   npm run dev
+   ```
 
 ---
 
@@ -134,4 +153,7 @@ Actual AI conversation history exports will be preserved in the `prompts/` direc
 
 ## API Documentation
 
-*(API endpoints, request/response schemas, and authentication requirements will be documented in `docs/` and summarized here as endpoints are implemented.)*
+### Health Check
+- `GET /api/health` — Returns service health status, database connection state, and ISO timestamp.
+
+*(Additional API endpoints, request/response schemas, and authentication requirements will be documented in `docs/` and summarized here as features are implemented.)*
